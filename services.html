@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Ocean Pharmaceuticals - Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+      min-height: 100vh;
+    }
+    
+    /* Header Styles - Updated */
+    header {
+      background: linear-gradient(135deg, #0066cc, #00a0e9);
+      color: white;
+      padding: 1rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #00ccff, #0066cc, #00ccff);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      text-align: left;
+    }
+    
+    .logo img {
+      max-width: 70px;
+      height: auto;
+      margin-right: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Navigation */
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+    }
+    
+    nav li {
+      margin: 0.3rem;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      display: block;
+      transition: all 0.3s;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    nav a::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s;
+    }
+    
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    nav a:hover::before {
+      left: 100%;
+    }
+    
+    /* Page Header - Updated for better image display */
+    .page-header {
+      text-align: center;
+      padding: 4rem 1rem;
+      background:  
+                  url(images/Services.jpg);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white;
+      margin-bottom: 2rem;
+      position: relative;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .page-header h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      font-weight: 700;
+    }
+    
+    .page-header p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    .pharma-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      backdrop-filter: blur(5px);
+    }
+    
+    /* Main content */
+    main.content {
+      padding: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h2 {
+      color: #0066cc;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-size: 2.2rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #0066cc, #00ccff);
+      border-radius: 2px;
+    }
+    
+    /* Services Section */
+    #services {
+      margin: 3rem 0;
+    }
+    
+    .services-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.7;
+    }
+    
+    .services-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .service-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+      position: relative;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .service-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    
+    .service-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(89, 93, 98, 0.85);
+      color: white;
+      padding: 1.5rem;
+    }
+    
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .service-card p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+    }
+    
+    .service-icon {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: white;
+      color: #0066cc;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Wholesale Section */
+    #wholesale {
+      margin: 4rem 0;
+      background: white;
+      border-radius: 15px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+    
+    .wholesale-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.7;
+    }
+    
+    .wholesale-carousel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin: 2rem 0;
+    }
+    
+    .wholesale-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      scrollbar-width: none; /* Firefox */
+    }
+    
+    .wholesale-track::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Edge */
+    }
+    
+    .scroll-btn {
+      background: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      z-index: 10;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .scroll-btn:hover {
+      background: #0055aa;
+      transform: scale(1.1);
+    }
+    
+    .wholesale-card {
+      flex: 0 0 auto;
+      width: 250px;
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s;
+    }
+    
+    .wholesale-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .wholesale-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    
+    .wholesale-content {
+      padding: 1.5rem;
+      text-align: center;
+    }
+    
+    .wholesale-card h3 {
+      color: #0066cc;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .wholesale-card p {
+      color: #ff6b6b;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .wholesale-card button {
+      background: linear-gradient(135deg, #0066cc, #00a0e9);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      width: 100%;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-radius: 25px;
+      font-weight: 600;
+      box-shadow: 0 4px 8px rgba(0, 102, 204, 0.2);
+    }
+    
+    .wholesale-card button:hover {
+      background: linear-gradient(135deg, #0055aa, #0088cc);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 102, 204, 0.3);
+    }
+    
+    /* Reviews Section */
+    #reviews {
+      margin: 4rem 0;
+      background: white;
+      border-radius: 15px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+    
+    .reviews-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .review-card {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: all 0.3s;
+      border-left: 4px solid #0066cc;
+    }
+    
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .review-card::before {
+      content: """;
+      position absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 4rem;
+      color: rgba(0, 102, 204, 0.1);
+      font-family: Georgia, serif;
+    }
+    
+    .review-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 3px solid #0066cc;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .review-card h3 {
+      color: #0066cc;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+    
+    .review-card p {
+      font-style: italic;
+      color: #555;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #004080, #0066cc);
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem;
+      margin-top: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #00ccff, #0066cc, #00ccff);
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+    
+    .footer-column h3 {
+      color: white;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    
+    .footer-column h3::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: #00ccff;
+    }
+    
+    .footer-column p, .footer-column a {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 0.8rem;
+      display: block;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-column a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+    
+    .socials {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    .socials a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.3rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .socials a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      header {
+        padding: 0.8rem 0.5rem;
+        flex-direction: column;
+      }
+      
+      .logo {
+        flex-direction: row;
+        margin-bottom: 1rem;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      nav li {
+        width: 100%;
+        text-align: center;
+        margin: 0.2rem 0;
+      }
+      
+      .scroll-btn {
+        display: none; /* Hide scroll buttons on mobile */
+      }
+      
+      .wholesale-track {
+        overflow-x: auto;
+        padding: 1rem;
+      }
+      
+      .wholesale-card {
+        width: 220px;
+      }
+      
+      .page-header h2 {
+        font-size: 2rem;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .footer-column h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      #wholesale, #reviews {
+        padding: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .logo h1 {
+        font-size: 1.5rem;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      .wholesale-card {
+        width: 200px;
+      }
+      
+      .page-header h2 {
+        font-size: 1.8rem;
+      }
+      
+      .page-header p {
+        font-size: 1.1rem;
+      }
+      
+      .services-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="images/logo.png" alt="Blue Ocean Pharmaceuticals Logo">
+    <h1>Blue Ocean Pharmaceuticals</h1>
+  </div>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="promotions.html">Promotions</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-header">
+  <h2>Pharmaceutical Services</h2>
+  <p>Comprehensive healthcare services for your well-being</p>
+  <div class="pharma-badge">
+    <i class="fas fa-prescription-bottle-alt"></i> Professional Pharmaceutical Care
+  </div>
+</div>
+
+<main class="content">
+  <section id="services">
+    <h2>Our Pharmaceutical Services</h2>
+    
+    <p class="services-intro">
+      At Blue Ocean Pharmaceuticals, we offer a comprehensive range of healthcare services 
+      to meet your medical needs. Our qualified pharmacists and healthcare professionals 
+      are dedicated to providing personalized care and expert advice.
+    </p>
+    
+    <div class="services-container">
+      
+      <div class="service-card">
+        <div class="service-image" style="background-image: url('images/bloodchecks.png');">
+          <div class="service-overlay">
+            <h3>Blood Pressure Monitoring</h3>
+            <p>Professional blood pressure checks with personalized health advice from our pharmacists.</p>
+          </div>
+          <div class="service-icon">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+        </div>
+      </div>    
+      
+      <div class="service-card">
+        <div class="service-image" style="background-image: url('images/images.jpeg');">
+          <div class="service-overlay">
+            <h3>Dial Delivery Service</h3>
+            <p>Convenient medicine delivery straight to your door. Simply call or WhatsApp us to place your order.</p>
+          </div>
+          <div class="service-icon">
+            <i class="fas fa-truck-medical"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-image" style="background-image: url('images/images 2.jpeg');">
+          <div class="service-overlay">
+            <h3>Special Promotions</h3>
+            <p>Regular discounts on medicines and wellness products to make healthcare more affordable.</p>
+          </div>
+          <div class="service-icon">
+            <i class="fas fa-percentage"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-image" style="background-image: url('images/warehouse.jpg');">
+          <div class="service-overlay">
+            <h3>Wholesale Distribution</h3>
+            <p>Supplying generic and imported medicines to healthcare facilities and other pharmacies.</p>
+          </div>
+          <div class="service-icon">
+            <i class="fas fa-boxes"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="wholesale">
+    <h2>Wholesale Products</h2>
+    
+    <p class="wholesale-intro">
+      We supply a wide range of healthcare products to medical facilities, pharmacies, and healthcare providers. 
+      Contact us for wholesale pricing and bulk orders.
+    </p>
+    
+    <div class="wholesale-carousel">
+      <button class="scroll-btn left" onclick="scrollWholesale(-1)">&#10094;</button>
+
+      <div class="wholesale-track" id="wholesaleTrack">
+
+        <div class="wholesale-card">
+          <img src="images/whole1.jpg" alt="Kotex All Nighters">
+          <div class="wholesale-content">
+            <h3>Kotex All Nighters</h3>
+            <p>Price: $1.25</p>
+            <button onclick="makeEnquiry('Kotex All Nighters - $1.25')">Order via WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="wholesale-card">
+          <img src="images/whole2.jpg" alt="Huggies Extra Care">
+          <div class="wholesale-content">
+            <h3>Huggies Extra Care 1-4</h3>
+            <p>Price: $15.00</p>
+            <button onclick="makeEnquiry('Huggies Extra Care 1-4 - $15.00')">Order via WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="wholesale-card">
+          <img src="images/whole3.jpg" alt="Predo Size 2-6">
+          <div class="wholesale-content">
+            <h3>Predo Size 2-6</h3>
+            <p>Price: $9.00</p>
+            <button onclick="makeEnquiry('Predo Size 2-6 - $9.00')">Order via WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="wholesale-card">
+          <img src="images/whole4.jpg" alt="Pampers Size 1 & 3">
+          <div class="wholesale-content">
+            <h3>Pampers Size 1 & 3</h3>
+            <p>Price: $11.00</p>
+            <button onclick="makeEnquiry('Pampers Size 1 & 3 - $11.00')">Order via WhatsApp</button>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="scroll-btn right" onclick="scrollWholesale(1)">&#10095;</button>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <h2>What Our Clients Think</h2>
+    <div class="reviews-container">
+      <div class="review-card">
+        <img src="images/r11.jpeg" alt="Tariro P">
+        <h3>Tariro P</h3>
+        <p>"The pharmacy's health checks helped me monitor my blood pressure easily. The pharmacists are very knowledgeable."</p>
+      </div>
+      <div class="review-card">
+        <img src="images/r9.jpeg" alt="Brian T">
+        <h3>Brian T</h3>
+        <p>"Their advice on medication is professional and very helpful. I trust them with all my family's healthcare needs."</p>
+      </div>
+      <div class="review-card">
+        <img src="images/r8.jpeg" alt="Nyarai D">
+        <h3>Nyarai D</h3>
+        <p>"I appreciate the wide variety of medicines available. Always well-stocked with genuine pharmaceutical products!"</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-column">
+      <h3>Contact Us</h3>
+      <p><i class="fas fa-map-marker-alt"></i> Shop G02 Angwa City Mall, Harare</p>
+      <p><i class="fas fa-phone"></i> (024) 2759123</p>
+      <p><i class="fab fa-whatsapp"></i> 0781802800</p>
+      <p><i class="fas fa-envelope"></i> info@blueoceanpharmacy.co.zw</p>
+    </div>
+    
+    <div class="footer-column">
+      <h3>Pharmaceutical Services</h3>
+      <a href="index.html">Prescription Dispensing</a>
+      <a href="services.html">Healthcare Consultation</a>
+      <a href="promotions.html">Medicine Promotions</a>
+      <a href="contact.html">Emergency Services</a>
+      <a href="about.html">Health Screenings</a>
+    </div>
+    
+    <div class="footer-column">
+      <h3>Business Hours</h3>
+      <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+      <p>Saturday: 9:00 AM - 4:00 PM</p>
+      <p>Sunday: 10:00 AM - 2:00 PM</p>
+      <p>Emergency: 24/7 on-call pharmacist</p>
+    </div>
+  </div>
+  
+  <div class="socials">
+    <a href="https://www.facebook.com/profile.php?id=100073375423652" target="_blank" rel="noopener">
+      <i class="fab fa-facebook"></i> Facebook
+    </a>
+    <a href="https://wa.me/263781802800" target="_blank" rel="noopener">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+    <a href="https://www.instagram.com/blueoceanpharmacy" target="_blank" rel="noopener">
+      <i class="fab fa-instagram"></i> Instagram
+    </a>
+  </div>
+  
+  <div class="copyright">
+    <p>© 2025 Blue Ocean Pharmaceuticals. All rights reserved.</p>
+    <p>Designed by Rennel M</p>
+  </div>
+</footer>
+
+<script>
+  const phoneNumber = "263781802800";
+
+  function makeEnquiry(product) {
+    const url = `https://wa.me/${phoneNumber}?text=Hello, I would like to order: ${encodeURIComponent(product)}`;
+    window.open(url, "_blank");
+  }
+
+  function scrollWholesale(direction) {
+    const track = document.getElementById("wholesaleTrack");
+    const cardWidth = track.querySelector(".wholesale-card").offsetWidth + 20; // card + gap
+    track.scrollBy({ left: direction * cardWidth, behavior: "smooth" });
+  }
+
+  // Make navigation responsive
+  document.addEventListener('DOMContentLoaded', function() {
+    const nav = document.querySelector('nav');
+    const menuToggle = document.createElement('button');
+    menuToggle.innerHTML = '&#9776;';
+    menuToggle.classList.add('menu-toggle');
+    
+    // Add styles for menu toggle
+    menuToggle.style.display = 'none';
+    menuToggle.style.background = 'transparent';
+    menuToggle.style.border = 'none';
+    menuToggle.style.color = 'white';
+    menuToggle.style.fontSize = '1.5rem';
+    menuToggle.style.cursor = 'pointer';
+    menuToggle.style.position = 'absolute';
+    menuToggle.style.right = '1rem';
+    menuToggle.style.top = '1rem';
+    
+    document.querySelector('header').style.position = 'relative';
+    document.querySelector('header').appendChild(menuToggle);
+    
+    // Media query for mobile navigation
+    function setupMobileNav() {
+      if (window.innerWidth <= 768) {
+        menuToggle.style.display = 'block';
+        nav.style.display = 'none';
+        
+        menuToggle.addEventListener('click', function() {
+          if (nav.style.display === 'none') {
+            nav.style.display = 'block';
+          } else {
+            nav.style.display = 'none';
+          }
+        });
+      } else {
+        menuToggle.style.display = 'none';
+        nav.style.display = 'block';
+      }
+    }
+    
+    // Initial call and on resize
+    setupMobileNav();
+    window.addEventListener('resize', setupMobileNav);
+  });
+</script>
+
+</body>
+</html>

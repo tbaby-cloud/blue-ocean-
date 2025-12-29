@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blue Ocean Pharmaceuticals</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+      min-height: 100vh;
+    }
+    
+    /* Header Styles - Updated */
+    header {
+      background: linear-gradient(135deg, #0066cc, #00a0e9);
+      color: white;
+      padding: 1rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #00ccff, #0066cc, #00ccff);
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      text-align: left;
+    }
+    
+    .logo img {
+      max-width: 70px;
+      height: auto;
+      margin-right: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Navigation */
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+    }
+    
+    nav li {
+      margin: 0.3rem;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      display: block;
+      transition: all 0.3s;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    nav a::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: all 0.3s;
+    }
+    
+    nav a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    nav a:hover::before {
+      left: 100%;
+    }
+    
+    /* Page Header */
+    .page-header {
+      text-align: center;
+      padding: 4rem 1rem;
+      background:  
+                  url(images/home\ \(3\).jpg);
+      background-size: cover;
+      background-position: center;
+      color: rgb(56, 93, 255);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    .page-header h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      font-weight: 700;
+    }
+    
+    .page-header p {
+      font-size: 1.3rem;
+      max-width: 600px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    
+    .pharma-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.5rem 1.5rem;
+      border-radius: 25px;
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      backdrop-filter: blur(5px);
+    }
+    
+    /* Main Content */
+    .content {
+      padding: 2rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h2 {
+      color: #0066cc;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-size: 2.2rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    
+    h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #0066cc, #00ccff);
+      border-radius: 2px;
+    }
+    
+    /* Inquiry Button */
+    .inquiry-section {
+      text-align: center;
+      margin: 3rem 0;
+    }
+    
+    .inquiry-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #0066cc, #00ccff);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      box-shadow: 0 6px 15px rgba(0, 102, 204, 0.3);
+      position: relative;
+      overflow: hidden;
+      font-size: 1.1rem;
+    }
+    
+    .inquiry-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: all 0.5s;
+    }
+    
+    .inquiry-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 102, 204, 0.4);
+    }
+    
+    .inquiry-btn:hover::before {
+      left: 100%;
+    }
+    
+    /* Location Section */
+    .location {
+      background: white;
+      border-radius: 15px;
+      padding: 2.5rem;
+      color: #333;
+      margin: 3rem 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s;
+      border-top: 5px solid #0066cc;
+    }
+    
+    .location:hover {
+      transform: translateY(-5px);
+    }
+    
+    .location h3 {
+      color: #0066cc;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+    
+    address {
+      font-style: normal;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    .location p {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    
+    .cta-links {
+      margin-top: 1.5rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #0066cc, #00ccff);
+      color: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 25px;
+      text-decoration: none;
+      margin: 0.5rem;
+      transition: all 0.3s;
+      font-weight: 500;
+      box-shadow: 0 4px 10px rgba(0, 102, 204, 0.2);
+    }
+    
+    .btn:hover {
+      background: linear-gradient(135deg, #0055aa, #0099ee);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(0, 102, 204, 0.3);
+    }
+    
+    .btn.outline {
+      background: transparent;
+      border: 2px solid #0066cc;
+      color: #0066cc;
+    }
+    
+    .btn.outline:hover {
+      background: #0066cc;
+      color: white;
+    }
+    
+    /* Promotions Section */
+    #promotions {
+      margin: 3rem 0;
+    }
+    
+    .promotions-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    
+    .promotions-scroll {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      scrollbar-width: none; /* Firefox */
+    }
+    
+    .promotions-scroll::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Edge */
+    }
+    
+    .scroll-btn {
+      background: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      z-index: 10;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    .scroll-btn:hover {
+      background: #0055aa;
+      transform: scale(1.1);
+    }
+    
+    .promo-card {
+      flex: 0 0 auto;
+      width: 280px;
+      height: 350px;
+      border-radius: 15px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s;
+      background: white;
+    }
+    
+    .promo-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+    
+    .promo-card img {
+      width: 100%;
+      height: 70%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    
+    .promo-card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .promo-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 102, 204, 0.95);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    
+    .promo-overlay h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+    
+    .discount-badge {
+      display: inline-block;
+      background: #ff6b6b;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-weight: bold;
+      margin: 0.5rem 0;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .buy-btn {
+      background: white;
+      color: #0066cc;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 0.5rem;
+      transition: all 0.3s;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .buy-btn:hover {
+      background: #f0f8ff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Reviews Section */
+    #reviews {
+      margin: 4rem 0;
+      background: white;
+      border-radius: 15px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .reviews-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .review-card {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: all 0.3s;
+      border-left: 4px solid #0066cc;
+    }
+    
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .review-card::before {
+      content: """;
+      position absolute;
+      top:10px;
+      left: 20px;
+      font-size: 4rem;
+      color: rgba(0, 102, 204, 0.1);
+      font-family: Georgia, serif;
+    }
+    
+    .review-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 3px solid #0066cc;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .review-card h3 {
+      color: #0066cc;
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+    }
+    
+    .review-card p {
+      font-style: italic;
+      color: #555;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #004080, #0066cc);
+      color: white;
+      text-align: center;
+      padding: 3rem 1rem;
+      margin-top: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #00ccff, #0066cc, #00ccff);
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+    
+    .footer-column h3 {
+      color: white;
+      margin-bottom: 1.5rem;
+      font-size: 1.3rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    
+    .footer-column h3::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: #00ccff;
+    }
+    
+    .footer-column p, .footer-column a {
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 0.8rem;
+      display: block;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-column a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+    
+    .socials {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    .socials a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.3rem;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .socials a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.7);
+    }
+    
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      header {
+        padding: 0.8rem 0.5rem;
+        flex-direction: column;
+      }
+      
+      .logo {
+        flex-direction: row;
+        margin-bottom: 1rem;
+      }
+      
+      nav ul {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      nav li {
+        width: 100%;
+        text-align: center;
+        margin: 0.2rem 0;
+      }
+      
+      .scroll-btn {
+        display: none; /* Hide scroll buttons on mobile */
+      }
+      
+      .promotions-scroll {
+        overflow-x: auto;
+        padding: 1rem;
+      }
+      
+      .promo-card {
+        width: 240px;
+      }
+      
+      .page-header h2 {
+        font-size: 2rem;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .footer-column h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      #reviews {
+        padding: 1.5rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .logo h1 {
+        font-size: 1.5rem;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      .promo-card {
+        width: 220px;
+        height: 320px;
+      }
+      
+      .page-header h2 {
+        font-size: 1.8rem;
+      }
+      
+      .page-header p {
+        font-size: 1.1rem;
+      }
+      
+      .btn {
+        display: block;
+        margin: 0.5rem auto;
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with Navigation -->
+  <header>
+    <div class="logo">
+      <img src="images/logo.png" alt="Blue Ocean Pharmaceuticals Logo">
+      <h1>Blue Ocean Pharmaceuticals</h1>
+    </div>
+    
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="promotions.html">Promotions</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h2>Your Health, Our Priority</h2>
+    <p>Providing quality pharmaceutical care with a personal touch</p>
+    <div class="pharma-badge">
+      <i class="fas fa-prescription-bottle-alt"></i> Your Trusted Partner in Health
+    </div>
+  </div>
+  
+  <!-- Inquiry Button -->
+  <div class="inquiry-section">
+    <a href="contact.html" class="inquiry-btn">Send Inquiry</a>
+  </div>
+  
+  <!-- Main Content -->
+  <main class="content">
+    <!-- Promotions Section -->
+    <section id="promotions">
+      <h2>Current Promotions</h2>
+      
+      <div class="promotions-wrapper">
+        <div class="promotions-scroll" id="promoCarousel">
+          <!-- Promotion 1 -->
+          <div class="promo-card">
+            <img src="images/nutritech.jpg" alt="Nutri-tech Mouthwash">
+            <div class="promo-overlay">
+              <h3>Nutri-tech</h3>
+              <div class="discount-badge">10% OFF</div>
+              <button class="buy-btn" onclick="contactWhatsApp('Nutri-tech')">Order Now</button>
+            </div>
+          </div>
+          
+          <!-- Promotion 2 -->
+          <div class="promo-card">
+            <img src="images/nivea.jpg" alt="White Diamond Product">
+            <div class="promo-overlay">
+              <h3>White Diamond</h3>
+              <div class="discount-badge">15% OFF</div>
+              <button class="buy-btn" onclick="contactWhatsApp('White Diamond Spray')">Order Now</button>
+            </div>
+          </div>
+          
+          <!-- Promotion 3 -->
+          <div class="promo-card">
+            <img src="images/senso.jpg" alt="Sensodyne Toothpaste">
+            <div class="promo-overlay">
+              <h3>Sensodyne</h3>
+              <div class="discount-badge">12% OFF</div>
+              <button class="buy-btn" onclick="contactWhatsApp('Sensodyne toothpaste')">Order Now</button>
+            </div>
+          </div>
+          
+          <!-- Promotion 4 -->
+          <div class="promo-card">
+            <img src="images/garnier.jpg.png" alt="Garnier Product">
+            <div class="promo-overlay">
+              <h3>Garnier</h3>
+              <div class="discount-badge">8% OFF</div>
+              <button class="buy-btn" onclick="contactWhatsApp('Garnier Skin Active')">Order Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="location">
+      <h3>Visit Us</h3>
+      <address>
+        Shop G02 Angwa City Mall<br />
+        Corner Angwa Street and Kwame Nkrumah,<br />
+        Harare, Zimbabwe
+      </address>
+      <p><strong>Phone:</strong> (024) 2759123</p>
+      <p><strong>WhatsApp:</strong> 0781802800</p>
+      <p><strong>Email:</strong> <a href="mailto:info@blueoceanpharmacy.co.zw">info@blueoceanpharmacy.co.zw</a></p>
+      <p><em>Not yet rated (0 reviews)</em></p>
+      <p class="cta-links">
+        <a class="btn" href="https://wa.me/263781802800" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn outline" href="contact.html">Contact Us</a>
+      </p>
+    </section>
+    
+    <!-- Customer Reviews Section -->
+    <section id="reviews">
+      <h2>What Our Customers Say</h2>
+      <div class="reviews-container">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <img src="images/reviews3.png.png" alt="Sarah N">
+          <h3>Sarah N</h3>
+          <p>"Great service and very affordable prices. I always get my medicines on time!"</p>
+        </div>
+        
+        <!-- Review 2 -->
+        <div class="review-card">
+          <img src="images/r10.png" alt="Reuel M">
+          <h3>Reuel M</h3>
+          <p>"Professional staff and excellent promotions. Highly recommend Blue Ocean Pharmaceuticals!"</p>
+        </div>
+        
+        <!-- Review 3 -->
+        <div class="review-card">
+          <img src="images/r3.jpeg" alt="Lista K">
+          <h3>Lista K</h3>
+          <p>"Very reliable and responsive. I even get delivery through WhatsApp ordering!"</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-column">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Shop G02 Angwa City Mall, Harare</p>
+        <p><i class="fas fa-phone"></i> (024) 2759123</p>
+        <p><i class="fab fa-whatsapp"></i> 0781802800</p>
+        <p><i class="fas fa-envelope"></i> info@blueoceanpharmacy.co.zw</p>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Pharmaceutical Services</h3>
+        <a href="index.html">Prescription Dispensing</a>
+        <a href="services.html">Healthcare Consultation</a>
+        <a href="promotions.html">Medicine Promotions</a>
+        <a href="contact.html">Emergency Services</a>
+        <a href="about.html">Health Screenings</a>
+      </div>
+      
+      <div class="footer-column">
+        <h3>Business Hours</h3>
+        <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+        <p>Saturday: 9:00 AM - 4:00 PM</p>
+        <p>Sunday: 10:00 AM - 2:00 PM</p>
+        <p>Emergency: 24/7 on-call pharmacist</p>
+      </div>
+    </div>
+    
+    <div class="socials">
+      <a href="https://www.facebook.com/profile.php?id=100073375423652" target="_blank" rel="noopener">
+        <i class="fab fa-facebook"></i> Facebook
+      </a>
+      <a href="https://wa.me/263781802800" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+      <a href="https://www.instagram.com/blueoceanpharmacy" target="_blank" rel="noopener">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+    </div>
+    
+    <div class="copyright">
+      <p>© 2025 Blue Ocean Pharmaceuticals. All rights reserved.</p>
+      <p>Designed by Rennel M</p>
+    </div>
+  </footer>
+
+  <script>
+    // Function to scroll promotions left
+    function scrollLeft() {
+      document.getElementById('promoCarousel').scrollBy({ left: -280, behavior: 'smooth' });
+    }
+    
+    // Function to scroll promotions right
+    function scrollRight() {
+      document.getElementById('promoCarousel').scrollBy({ left: 280, behavior: 'smooth' });
+    }
+    
+    // Function to contact via WhatsApp
+    function contactWhatsApp(product) {
+      const phoneNumber = "263781802800";  
+      const message = `Hello, I want to order: ${product}`;
+      window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+    
+    // Make navigation responsive
+    document.addEventListener('DOMContentLoaded', function() {
+      const nav = document.querySelector('nav');
+      const menuToggle = document.createElement('button');
+      menuToggle.innerHTML = '&#9776;';
+      menuToggle.classList.add('menu-toggle');
+      
+      // Add styles for menu toggle
+      menuToggle.style.display = 'none';
+      menuToggle.style.background = 'transparent';
+      menuToggle.style.border = 'none';
+      menuToggle.style.color = 'white';
+      menuToggle.style.fontSize = '1.5rem';
+      menuToggle.style.cursor = 'pointer';
+      menuToggle.style.position = 'absolute';
+      menuToggle.style.right = '1rem';
+      menuToggle.style.top = '1rem';
+      
+      document.querySelector('header').style.position = 'relative';
+      document.querySelector('header').appendChild(menuToggle);
+      
+      // Media query for mobile navigation
+      function setupMobileNav() {
+        if (window.innerWidth <= 768) {
+          menuToggle.style.display = 'block';
+          nav.style.display = 'none';
+          
+          menuToggle.addEventListener('click', function() {
+            if (nav.style.display === 'none') {
+              nav.style.display = 'block';
+            } else {
+              nav.style.display = 'none';
+            }
+          });
+        } else {
+          menuToggle.style.display = 'none';
+          nav.style.display = 'block';
+        }
+      }
+      
+      // Initial call and on resize
+      setupMobileNav();
+      window.addEventListener('resize', setupMobileNav);
+    });
+  </script>
+</body>
+</html>
